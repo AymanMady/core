@@ -1,0 +1,33 @@
+services:
+  elharess_api_dev_api:
+    build: . 
+    container_name: elharess_api_dev_api
+    restart: always
+    ports:
+      - 8000:80
+    volumes:
+      - .:/app
+    env_file:
+      - .env
+    depends_on:
+      - elharess_api_dev_db
+
+  elharess_api_dev_db:
+    image: mysql:latest
+    container_name: elharess_api_dev_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_HOST: ${MYSQL_HOST}
+    volumes:
+      - elharess_api_dev_data:/var/lib/mysql
+  
+  elharess_api_dev_adminer:
+    image: adminer
+    restart: always
+    ports:
+      - 9090:8080
+
+volumes:
+  elharess_api_dev_data:

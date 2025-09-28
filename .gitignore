@@ -1,0 +1,5 @@
+*.pyc
+.env
+log.txt
+db.sqlite3
+*.json
